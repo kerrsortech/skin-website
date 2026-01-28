@@ -1,0 +1,108 @@
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
+import { HeroLayersIllustration } from "@/components/illustrations/HeroLayers";
+
+export function Hero() {
+    return (
+        <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 pb-20">
+            {/* Dynamic Background Blobs */}
+            <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+                <motion.div
+                    animate={{
+                        scale: [1, 1.2, 1],
+                        rotate: [0, 90, 0],
+                        x: [0, 100, 0],
+                        y: [0, -50, 0]
+                    }}
+                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                    className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-purple-500/20 rounded-full blur-[120px]"
+                />
+                <motion.div
+                    animate={{
+                        scale: [1, 1.3, 1],
+                        rotate: [0, -60, 0],
+                        x: [0, -100, 0]
+                    }}
+                    transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+                    className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-primary/20 rounded-full blur-[120px]"
+                />
+            </div>
+
+            <div className="container mx-auto px-4 sm:px-6 relative z-10">
+                <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+                    {/* Text Content */}
+                    <div className="w-full lg:w-1/2 space-y-6 lg:space-y-8 text-center lg:text-left">
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.2 }}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/50 text-xs font-bold text-primary-900 tracking-wider uppercase shadow-sm"
+                        >
+                            <Sparkles className="h-3 w-3 text-primary" />
+                            <span>AI-Powered Skincare Science</span>
+                        </motion.div>
+
+                        <motion.h1
+                            initial={{ opacity: 0, y: 30 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.3, duration: 0.8 }}
+                            className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-[1.1] tracking-tighter text-slate-900"
+                        >
+                            Personalized{" "}
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-500 relative inline-block">
+                                Beauty
+                                <span className="absolute -inset-1 blur-2xl bg-primary/20 -z-10" />
+                            </span>
+                            <br />
+                            Powered by Data
+                        </motion.h1>
+
+                        <motion.p
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.5 }}
+                            className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium"
+                        >
+                            Transform your skincare business with Claria's white-label AI platform.
+                            Clinical precision meets luxury experience.
+                        </motion.p>
+
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.6 }}
+                            className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+                        >
+                            <Button
+                                size="lg"
+                                className="h-12 sm:h-14 rounded-full px-6 sm:px-8 text-base sm:text-lg bg-slate-900 text-white hover:bg-slate-800 shadow-xl shadow-slate-900/20 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-slate-900/30 active:scale-95"
+                            >
+                                Explore Platform
+                            </Button>
+                            <Button
+                                size="lg"
+                                variant="ghost"
+                                className="h-12 sm:h-14 rounded-full px-6 sm:px-8 text-base sm:text-lg hover:bg-white/50 text-slate-800 border-2 border-transparent hover:border-slate-200 transition-all duration-300 hover:scale-105"
+                            >
+                                Book Demo <ArrowRight className="ml-2 h-5 w-5" />
+                            </Button>
+                        </motion.div>
+                    </div>
+
+                    {/* Visual Content: Exploded Illustration */}
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 1, ease: "easeOut", delay: 0.4 }}
+                        className="w-full lg:w-1/2 flex items-center justify-center relative min-h-[500px]"
+                    >
+                        <div className="relative w-full max-w-lg aspect-square lg:aspect-[4/5] flex items-center justify-center">
+                            <HeroLayersIllustration />
+                        </div>
+                    </motion.div>
+                </div>
+            </div>
+        </section>
+    );
+}
