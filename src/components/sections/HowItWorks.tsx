@@ -6,21 +6,21 @@ const steps = [
     {
         icon: Camera,
         title: "1. Capture",
-        description: "User takes a selfie or uploads a photo using our smart camera interface.",
+        description: "Users upload a selfie (or take a photo).",
         bg: "bg-blue-100",
         text: "text-blue-600"
     },
     {
         icon: Brain,
         title: "2. Analyze",
-        description: "AI instantly analyzes skin health, concerns, and type with clinical precision.",
+        description: "AI detects skin type + concerns and generates a skin health score.",
         bg: "bg-purple-100",
         text: "text-purple-600"
     },
     {
         icon: Sparkles,
         title: "3. Recommend",
-        description: "Personalized products and routines are suggested based on the analysis.",
+        description: "Claria builds a routine and matches products from your catalog.",
         bg: "bg-pink-100",
         text: "text-pink-600"
     }
@@ -28,7 +28,7 @@ const steps = [
 
 export function HowItWorks() {
     return (
-        <section id="how-it-works" className="py-24 relative overflow-hidden bg-white">
+        <section id="how-it-works" className="py-12 lg:py-24 relative overflow-hidden bg-white">
             {/* Decorative background blob */}
             <div className="absolute right-0 top-1/4 w-1/2 h-1/2 bg-purple-50 rounded-full blur-3xl opacity-50 -z-10" />
 
@@ -37,13 +37,10 @@ export function HowItWorks() {
                     {/* Left Column: Text Content */}
                     <div className="order-2 lg:order-1">
                         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight">
-                            From Selfie to <br />
-                            <span className="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">Solution</span>
+                            From selfie to personalized routine <br />
+                            <span className="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">in under a minute.</span>
                         </h2>
-                        <p className="text-base sm:text-lg text-slate-600 mb-12 leading-relaxed">
-                            A seamless three-step process that bridges the gap between customer uncertainty and confident purchasing.
-                        </p>
-                        <div className="space-y-8">
+                        <div className="space-y-8 mt-12">
                             {steps.map((step, index) => (
                                 <div key={index} className="flex gap-6 group">
                                     <div className={`relative flex-shrink-0 h-16 w-16 rounded-2xl ${step.bg} flex items-center justify-center`}>
@@ -61,6 +58,9 @@ export function HowItWorks() {
                                 </div>
                             ))}
                         </div>
+                        <p className="mt-8 text-sm font-semibold text-slate-500 border-l-2 border-primary pl-4">
+                            Designed for storefront flow—fast, mobile-first, conversion-optimized.
+                        </p>
                     </div>
 
                     {/* Right Column: Illustration */}
